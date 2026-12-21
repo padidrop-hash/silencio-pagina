@@ -1,0 +1,154 @@
+/* Funil pós-compra (upsell, downsell, gracias) — 21/12/2026.
+   Visual da marca (ronquido/marca/marca.css): papel creme, tinta azul-noite, um acento terracota.
+   Young Serif (só peso 400) nos títulos, Atkinson Hyperlegible no texto. Celular primeiro. */
+
+:root {
+  --papel: #F6EFE2;
+  --papel-hundido: #EDE3CF;
+  --tinta: #1C2B45;
+  --tinta-suave: #46546C;
+  --acento: #A8431F;
+  --acento-oscuro: #8A3618;
+  --acento-suave: #F0D5C4;
+  --fuente-titulo: "Young Serif", Georgia, "Times New Roman", serif;
+  --fuente-texto: "Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif;
+  --radio: 14px;
+  --medida: 34rem;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--papel); color: var(--tinta); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--fuente-texto); font-size: 1.0625rem; line-height: 1.6; }
+img { max-width: 100%; height: auto; display: block; }
+
+.pagina { max-width: 36rem; margin: 0 auto; padding: 0 24px; }
+
+/* Faixa de status (compra em processamento / confirmada) */
+.estado {
+  background: var(--tinta); color: var(--papel);
+  padding: 12px 24px; font-size: 0.9375rem; line-height: 1.45;
+}
+.estado p { max-width: 36rem; margin: 0 auto; display: flex; gap: 10px; align-items: flex-start; }
+.estado svg { flex: none; width: 20px; height: 20px; margin-top: 1px; }
+.estado b { font-weight: 700; }
+
+/* Topo */
+.cabeza { padding: 36px 0 8px; }
+.antetitulo {
+  margin: 0 0 12px; color: var(--acento); font-weight: 700;
+  font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase;
+}
+h1, h2 { font-family: var(--fuente-titulo); font-weight: 400; color: var(--tinta); }
+h1 { margin: 0 0 16px; font-size: clamp(1.875rem, 7.6vw, 2.5rem); line-height: 1.12; text-wrap: balance; }
+h1 .acento { color: var(--acento); }
+.bajada { margin: 0; font-size: 1.125rem; color: var(--tinta-suave); max-width: var(--medida); }
+
+.capa { margin: 28px auto 0; width: 100%; max-width: 340px; border-radius: var(--radio);
+  box-shadow: 0 1px 0 rgba(28,43,69,.08), 0 14px 30px -14px rgba(28,43,69,.35); }
+
+/* Blocos de texto */
+.bloque { padding: 32px 0 0; }
+h2 { margin: 0 0 14px; font-size: clamp(1.4rem, 5.6vw, 1.625rem); line-height: 1.18; text-wrap: balance; }
+.bloque p { margin: 0 0 14px; max-width: var(--medida); }
+
+/* Lista-espelho (dor) */
+.espejo { list-style: none; margin: 0; padding: 0; }
+.espejo li { position: relative; padding: 10px 0 10px 28px; border-bottom: 1px solid rgba(28,43,69,.12); }
+.espejo li:last-child { border-bottom: 0; }
+.espejo li::before { content: ""; position: absolute; left: 4px; top: 21px; width: 10px; height: 2px; background: var(--acento); }
+
+/* Três semanas: linha do tempo, não cards */
+.semanas { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--tinta); }
+.semanas li { position: relative; padding: 0 0 18px 22px; }
+.semanas li:last-child { padding-bottom: 2px; }
+.semanas li::before { content: ""; position: absolute; left: -7px; top: 7px; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--papel); border: 2px solid var(--acento); }
+.semanas b { display: block; font-family: var(--fuente-titulo); font-weight: 400; font-size: 1.1875rem; line-height: 1.3; }
+.semanas span { color: var(--tinta-suave); }
+
+/* O que inclui / não inclui */
+.incluye { list-style: none; margin: 0; padding: 0; }
+.incluye li { position: relative; padding: 8px 0 8px 30px; }
+.incluye li::before { content: ""; position: absolute; left: 2px; top: 14px; width: 14px; height: 8px;
+  border-left: 2.5px solid var(--acento); border-bottom: 2.5px solid var(--acento); transform: rotate(-45deg); }
+.incluye .dur { color: var(--tinta-suave); white-space: nowrap; }
+.incluye ul { margin: 6px 0 0; padding-left: 18px; }
+.incluye ul li { padding: 3px 0; }
+.incluye ul li::before { display: none; }
+
+.fuera { list-style: none; margin: 8px 0 0; padding: 0; color: var(--tinta-suave); }
+.fuera li { position: relative; padding: 6px 0 6px 30px; }
+.fuera li::before { content: "×"; position: absolute; left: 3px; top: 3px; font-size: 1.25rem; line-height: 1.4; color: var(--tinta-suave); }
+.fuera s { text-decoration-thickness: 1.5px; text-decoration-color: var(--tinta-suave); }
+.subtitulo-lista { margin: 22px 0 0 !important; font-weight: 700; }
+
+/* Como combina com a rotina: tabela simples */
+.orden { width: 100%; border-collapse: collapse; margin: 4px 0 12px; font-size: 1rem; }
+.orden th, .orden td { text-align: left; vertical-align: top; padding: 10px 8px 10px 0; border-bottom: 1px solid rgba(28,43,69,.12); }
+.orden th { width: 38%; font-weight: 700; color: var(--tinta); }
+.orden tr.rutina td, .orden tr.rutina th { color: var(--acento); }
+.nota { font-size: 0.9375rem; color: var(--tinta-suave); }
+
+/* Caixa da oferta (única caixa de destaque da página) */
+.oferta { margin: 36px 0 0; padding: 26px 20px 24px; background: var(--papel-hundido); border-radius: var(--radio);
+  border: 1px solid rgba(28,43,69,.10); text-align: center; }
+.oferta .nombre { margin: 0; font-family: var(--fuente-titulo); font-size: 1.25rem; line-height: 1.25; }
+.oferta .precio { margin: 10px 0 0; font-family: var(--fuente-titulo); font-size: 2.75rem; line-height: 1; color: var(--tinta); }
+.oferta .precio small { font-size: 1.125rem; vertical-align: 0.9em; margin-right: 4px; }
+.oferta .detalle { margin: 8px auto 0; font-size: 0.9375rem; color: var(--tinta-suave); max-width: 26rem; }
+
+/* Contêiner do código da Hotmart. O widget pode chegar como <button>, <a> ou <iframe>:
+   os estilos abaixo valem para os provisórios e para botão/link simples que o widget injetar.
+   Se o widget vier em iframe, ele usa o estilo configurado na Hotmart (laranja/cores do painel). */
+#hotmart-oferta { margin: 20px auto 0; max-width: 26rem; }
+#hotmart-oferta .boton-si,
+#hotmart-oferta button:not(.boton-no),
+#hotmart-oferta a.boton-si {
+  display: block; width: 100%; margin: 0; padding: 17px 20px; border: 0; border-radius: 12px;
+  background: var(--acento); color: var(--papel); text-align: center; text-decoration: none; cursor: pointer;
+  font-family: var(--fuente-texto); font-weight: 700; font-size: 1.125rem; line-height: 1.3; text-wrap: balance;
+  box-shadow: 0 4px 0 var(--acento-oscuro); transition: background .15s, transform .15s;
+}
+#hotmart-oferta .boton-si:hover, #hotmart-oferta button:not(.boton-no):hover { background: var(--acento-oscuro); }
+#hotmart-oferta .boton-si:active, #hotmart-oferta button:not(.boton-no):active { transform: translateY(2px); box-shadow: 0 2px 0 var(--acento-oscuro); }
+#hotmart-oferta .boton-si:focus-visible, #hotmart-oferta .boton-no:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+#hotmart-oferta iframe { display: block; width: 100%; border: 0; }
+#hotmart-oferta .boton-no,
+#hotmart-oferta a:not(.boton-si) {
+  display: inline-block; margin: 16px 0 0; padding: 6px 4px; background: none; border: 0;
+  color: var(--tinta-suave); font-family: var(--fuente-texto); font-size: 1rem; line-height: 1.4;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+
+.garantia { margin: 20px auto 0; max-width: 26rem; font-size: 0.9375rem; color: var(--tinta); }
+.garantia b { color: var(--acento); }
+
+/* Aviso educativo */
+.aviso { margin: 32px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(28,43,69,.18);
+  font-size: 0.875rem; line-height: 1.5; color: var(--tinta-suave); }
+.aviso p { margin: 0 0 8px; max-width: none; }
+
+/* Gracias: passos numerados */
+.pasos { list-style: none; counter-reset: paso; margin: 0; padding: 0; }
+.pasos > li { counter-increment: paso; position: relative; padding: 0 0 22px 48px; }
+.pasos > li::before { content: counter(paso); position: absolute; left: 0; top: -2px; width: 32px; height: 32px;
+  border-radius: 50%; background: var(--tinta); color: var(--papel);
+  font-family: var(--fuente-titulo); font-size: 1.0625rem; line-height: 32px; text-align: center; }
+.pasos h2 { margin: 0 0 4px; font-size: 1.1875rem; line-height: 1.3; }
+.pasos p { margin: 0 0 6px; }
+.destacado { margin: 4px 0 0; padding: 16px 18px; background: var(--papel-hundido); border-radius: var(--radio); }
+.destacado p:last-child { margin-bottom: 0; }
+
+/* Rodapé */
+.pie { margin: 44px 0 0; padding: 22px 24px 36px; border-top: 1px solid rgba(28,43,69,.12);
+  text-align: center; font-size: 0.8125rem; line-height: 1.5; color: var(--tinta-suave); }
+.pie p { max-width: 36rem; margin: 0 auto 8px; }
+
+@media (min-width: 720px) {
+  .cabeza { padding-top: 56px; }
+  .oferta { padding: 32px 32px 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
