@@ -90,6 +90,49 @@ h1 em { font-style: italic; }
 .rodape a { color: #444; text-decoration: none; }
 .rodape .sep { margin: 0 6px; }
 
+/* Pop-up de saída (21/12/2026) — mesma oferta da /oferta/ (US$ 5,90). Visual da página: faixa azul com
+   título branco e destaque amarelo, corpo branco, botão amarelo (sem a animação de pulsar). */
+html.salida-aberta, html.salida-aberta body { overflow: hidden; }
+.salida { width: min(440px, calc(100% - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0;
+  border: 0; border-radius: 16px; background: #fff; color: #444; overflow: auto; overscroll-behavior: contain;
+  box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+.salida::backdrop { background: rgba(8, 30, 48, .72); }
+.salida[open] { animation: salida-entra .2s ease-out; }
+@keyframes salida-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.salida-caja { position: relative; }
+.salida h2 { margin: 0; padding: 18px 48px 16px 18px; background: #0b78be; color: #fff; font-weight: 800;
+  font-size: clamp(19px, 5.4vw, 23px); line-height: 1.22; text-wrap: balance; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.salida h2 .amarelo { color: #ffe900; }
+.salida-cerrar { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; padding: 0; border: 0;
+  border-radius: 50%; background: rgba(255,255,255,.16); color: #fff; font-size: 28px; line-height: 40px; cursor: pointer; }
+.salida-cerrar:hover { background: rgba(255,255,255,.3); }
+.salida-cuerpo { padding: 12px 18px 10px; font-size: 15px; line-height: 1.4; }
+.salida-cuerpo p { margin: 0; }
+.salida-bajada { color: #333; }
+.salida-incluye, .salida-fuera { list-style: none; margin: 8px 0 0; padding: 0; }
+.salida-incluye li, .salida-fuera li { position: relative; padding: 2px 0 2px 24px; }
+.salida-incluye li::before { content: ""; position: absolute; left: 3px; top: 8px; width: 11px; height: 6px;
+  border-left: 2.5px solid #0b78be; border-bottom: 2.5px solid #0b78be; transform: rotate(-45deg); }
+.salida-sub { margin-top: 10px !important; font-weight: 700; color: #333; }
+.salida-fuera { margin-top: 2px; color: #777; }
+.salida-fuera li::before { content: "×"; position: absolute; left: 4px; top: -1px; font-size: 18px; line-height: 1.4; }
+.salida-precio { margin-top: 10px !important; text-align: center; font-family: 'Inter', Arial, sans-serif; font-weight: 700;
+  font-size: 36px; line-height: 1; color: #111; }
+.salida-precio small { font-size: 16px; vertical-align: .9em; margin-right: 3px; }
+.salida-precio span { font-family: 'Mulish', Arial, sans-serif; font-weight: 400; font-size: 14px; color: #666; margin-left: 4px; }
+.salida-boton { display: block; margin: 12px 0 0; padding: 14px 16px; border-radius: 14px; background: #ffd21c; color: #111;
+  text-align: center; text-decoration: none; font-family: 'Inter', Arial, sans-serif; font-weight: 700;
+  font-size: clamp(16px, 4.4vw, 18px); line-height: 1.35; box-shadow: 0 5px 0 #b8900a, 0 10px 18px rgba(0,0,0,.2); }
+.salida-boton:hover { background: #ffdb45; }
+.salida-garantia { margin-top: 10px !important; text-align: center; font-size: 14px; color: #333; }
+.salida-garantia b { color: #0b78be; }
+.salida-aviso { margin-top: 8px !important; font-size: 12.5px; line-height: 1.4; color: #777; text-align: center; }
+.salida-no { display: block; margin: 4px auto 0; padding: 8px 6px; border: 0; background: none; color: #555;
+  font-family: 'Mulish', Arial, sans-serif; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.salida-cerrar:focus-visible, .salida-boton:focus-visible, .salida-no:focus-visible { outline: 3px solid #0b78be; outline-offset: 3px; }
+.salida-cerrar:focus-visible { outline-color: #ffe900; }
+@media (prefers-reduced-motion: reduce) { .salida[open] { animation: none; } }
+
 @media (max-width: 600px) {
   .topo { padding-bottom: 40px; }
   .final { padding-top: 50px; }

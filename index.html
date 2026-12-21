@@ -74,6 +74,36 @@
   </div>
 </section>
 
+<!-- Pop-up de saída (21/12/2026): substitui o back redirect para /oferta/ (a página /oferta/ fica de reserva).
+     Abre uma vez por sessão, só depois da oferta liberada: ao apertar "voltar" ou, no computador, quando o mouse sai
+     pelo topo após 5 s (js/pagina.js). Mesma oferta da /oferta/: Hotmart 9351306, oferta 3bcjf1u0 "Solo la rutina", US$ 5,90.
+     O script repassa os parâmetros do anúncio (utm_*, fbclid, src, sck, xcod) para o botão. -->
+<dialog class="salida" id="salida" aria-labelledby="salida-titulo" aria-describedby="salida-bajada">
+  <div class="salida-caja">
+    <button class="salida-cerrar" id="salida-cerrar" type="button" aria-label="Cerrar">×</button>
+    <h2 id="salida-titulo">¿Te vas? <span class="amarelo">Si US$&nbsp;9,90 no te cierra, puedes empezar solo con la rutina por US$&nbsp;5,90.</span></h2>
+    <div class="salida-cuerpo">
+      <p class="salida-bajada" id="salida-bajada">Es la misma rutina guiada de 7 minutos, con la guía y los dos audios. Lo que queda afuera son los 3 bonos.</p>
+      <ul class="salida-incluye">
+        <li><b>Guía principal en PDF:</b> los 7 pasos y el plan de 12 semanas</li>
+        <li><b>Audio «La rutina»</b> · 7 min</li>
+        <li><b>Audio «Tu primera noche»</b> · unos 11 min</li>
+      </ul>
+      <p class="salida-sub">No incluye (está en la versión de US$&nbsp;9,90):</p>
+      <ul class="salida-fuera">
+        <li><s>Bono: Calendario de 12 semanas</s></li>
+        <li><s>Bono: Guía para tu pareja</s></li>
+        <li><s>Bono: Noches difíciles</s></li>
+      </ul>
+      <p class="salida-precio"><small>US$</small>5,90 <span>pago único</span></p>
+      <a class="salida-boton" id="salida-botao" href="https://pay.hotmart.com/K109090698H?off=3bcjf1u0">Quiero solo la rutina por US$&nbsp;5,90</a>
+      <p class="salida-garantia"><b>Garantía de 7 días:</b> si no te sirve, pides el reembolso.</p>
+      <p class="salida-aviso">Valor convertido automáticamente a tu moneda local. Contenido educativo para adultos: no es un tratamiento médico, no diagnostica ni trata la apnea del sueño y no sustituye la consulta con un profesional de la salud. Los resultados varían de una persona a otra.</p>
+      <button class="salida-no" id="salida-no" type="button">No, gracias, sigo leyendo</button>
+    </div>
+  </div>
+</dialog>
+
 <script src="js/pagina.js"></script>
 </body>
 </html>

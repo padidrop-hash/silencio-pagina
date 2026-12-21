@@ -79,34 +79,111 @@
     document.body.classList.add("vsl-cta");
     iniciarReloj();
     if (track) track("track", "OfferViewed");
+    try { armarSalida(); } catch (e) {}
   }
   var play = document.getElementById("play");
-  if (play && !CONFIG.videoSrc) play.addEventListener("click", liberar);
-  if (/[?&]cta=1\b/.test(location.search)) liberar();
+  /* --- Pop-up de saída (21/12/2026; substitui o back redirect para /oferta/, que fica de reserva).
+       Mesma oferta da /oferta/: Solo la rutina, US$ 5,90, oferta 3bcjf1u0 (dialog #salida no index.html).
+       Só existe depois da oferta liberada (liberar() chama armarSalida()). Uma vez por sessão: a marca
+       "sms_salida" no sessionStorage é gravada ao abrir o pop-up, no clique do botão de compra principal
+       e pela página /oferta/. Gatilhos:
+       - "voltar" (celular e computador): a entrada atual vira "base" (replaceState) e por cima entra uma
+         cópia (pushState). Voltar para a base abre o pop-up e empurra a cópia de novo (a pessoa fica na
+         página). Se voltar de novo (pop-up aberto ou já fechado), sai normalmente (history.back()).
+         Âncoras internas (#...) criam entradas sem a marca "base", então não abrem nada.
+       - só computador (ponteiro fino): mouse saindo pelo topo da janela, depois de 5 s na página.
+       Obs.: no Chrome, se a pessoa não tocou em nada da página, o "voltar" pode pular a entrada criada
+       pelo script (proteção do navegador) e sair direto, sem pop-up. --- */
+  var SALIDA = "sms_salida";
+  var inicioPagina = Date.now();
+  var marcarSalida = function () { try { sessionStorage.setItem(SALIDA, "1"); } catch (e) {} };
+  var salidaUsada = function () { try { return !!sessionStorage.getItem(SALIDA); } catch (e) { return true; } };
+  try { if (botao) botao.addEventListener("click", marcarSalida); } catch (e) {}
 
-  /* --- Back redirect (21/12/2026): ao apertar "voltar", vai para a oferta de saída /oferta/
-       (Solo la rutina, US$ 5,90, oferta 3bcjf1u0), levando a query string (utm_*, fbclid...).
-       Uma vez por sessão: a marca "sms_salida" no sessionStorage é gravada ao redirecionar,
-       pela página /oferta/ (ao abrir e no link "Volver a la página") e no clique do botão de compra.
-       A entrada original vira "base" (replaceState) e por cima entra uma cópia (pushState): só a
-       volta para a base redireciona, então âncoras internas (#...) não disparam o redirect.
-       Obs.: no Chrome, se a pessoa não tocou em nada da página, o botão "voltar" pode pular a
-       entrada criada pelo script (proteção do navegador) e sair direto, sem redirect. --- */
-  try {
-    var SALIDA = "sms_salida";
-    var marcarSalida = function () { try { sessionStorage.setItem(SALIDA, "1"); } catch (e) {} };
-    if (botao) botao.addEventListener("click", marcarSalida);
-    if (!sessionStorage.getItem(SALIDA) && window.history && history.pushState) {
+  function armarSalida() {
+    var dlg = document.getElementById("salida");
+    if (!dlg || salidaUsada()) return;
+    var temDialog = typeof dlg.showModal === "function";
+    var focoAntes = null;
+
+    /* Botão do pop-up: checkout 3bcjf1u0 + parâmetros do anúncio. */
+    try {
+      var bs = document.getElementById("salida-botao");
+      var qs = new URLSearchParams(location.search);
+      var us = new URL(bs.getAttribute("href"));
+      var mud = false;
+      PERMITIDOS.forEach(function (k) { var v = qs.get(k); if (v) { us.searchParams.set(k, v); mud = true; } });
+      if (mud) bs.href = us.toString();
+    } catch (e) {}
+
+    function abrir() {
+      if (salidaUsada() || dlg.open) return false;
+      marcarSalida();
+      focoAntes = document.activeElement;
+      document.documentElement.classList.add("salida-aberta");
+      dlg.showModal();
+      try { if (track) track("trackCustom", "PopupSalida"); } catch (e) {}
+      return true;
+    }
+    function fechar() { try { if (dlg.open) dlg.close(); } catch (e) {} }
+
+    if (temDialog) {
+      /* Ao fechar (×, "No, gracias", Esc, fundo ou voltar): destrava a rolagem e devolve o foco.
+         Observa o atributo "open" além do evento "close" (no navegador embutido do app o "close" não chegou). */
+      var aoFechar = function () {
+        if (dlg.open || !document.documentElement.classList.contains("salida-aberta")) return;
+        document.documentElement.classList.remove("salida-aberta");
+        try { if (focoAntes && focoAntes !== document.body && focoAntes.focus) focoAntes.focus(); } catch (e) {}
+      };
+      dlg.addEventListener("close", aoFechar);
+      try { new MutationObserver(aoFechar).observe(dlg, { attributes: true, attributeFilter: ["open"] }); } catch (e) {}
+      /* Clique no fundo (fora da caixa) fecha. */
+      dlg.addEventListener("click", function (ev) {
+        if (ev.target !== dlg) return;
+        var r = dlg.getBoundingClientRect();
+        if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) fechar();
+      });
+      document.getElementById("salida-cerrar").addEventListener("click", fechar);
+      document.getElementById("salida-no").addEventListener("click", fechar);
+
+      /* Saída pelo topo (só computador). */
+      if (window.matchMedia && matchMedia("(pointer:fine)").matches) {
+        document.addEventListener("mouseout", function (ev) {
+          try {
+            if (ev.relatedTarget || ev.clientY > 0) return;
+            if (Date.now() - inicioPagina < 5000) return;
+            abrir();
+          } catch (e) {}
+        });
+      }
+    }
+
+    /* "Voltar". */
+    if (window.history && history.pushState) {
       history.replaceState({ smsBase: 1 }, "", location.href);
       history.pushState({ smsTopo: 1 }, "", location.href);
       window.addEventListener("popstate", function (ev) {
         try {
           if (!ev.state || !ev.state.smsBase) return;
-          if (sessionStorage.getItem(SALIDA)) return;
-          marcarSalida();
-          location.replace("/oferta/" + location.search);
+          if (temDialog && abrir()) {
+            history.pushState({ smsTopo: 1 }, "", location.href);
+            return;
+          }
+          if (!temDialog && !salidaUsada()) {
+            /* Navegador sem <dialog>: reserva antiga, a página /oferta/. */
+            marcarSalida();
+            location.replace("/oferta/" + location.search);
+            return;
+          }
+          /* Já mostrou (ou comprou): deixa sair. */
+          fechar();
+          history.back();
         } catch (e) {}
       });
     }
-  } catch (e) {}
+  }
+
+  var play = document.getElementById("play");
+  if (play && !CONFIG.videoSrc) play.addEventListener("click", liberar);
+  if (/[?&]cta=1\b/.test(location.search)) liberar();
 })();
