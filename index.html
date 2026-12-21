@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7 Minutos de Silencio</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,700;0,800;0,900;1,400;1,800&family=Inter:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<section class="topo">
+  <div class="coluna">
+    <!-- H1 honesta (pesquisa/evidencia-e-regras.md): sin "para siempre", "cura" ni promesa de plazo.
+         "roncar menos" + "entrenar la vía aérea" es lo que los estudios (Ieto 2015, Guimarães 2009) mostraron como promedio. -->
+    <h1>Haz esta <span class="amarelo">rutina de 7 minutos</span> cada noche para <em>entrenar</em> tu vía aérea y <span class="amarelo">roncar menos</span>.</h1>
+
+    <!-- PENDIENTE (dono, 20/12/2026): vídeo VSL. Cuando exista: poner el player en #vsl (ver js/pagina.js, videoSrc)
+         y liberar la oferta en el segundo del pitch. El comportamiento estudiado está en
+         D:\Projetos\Infoprodutos\_raio-x\interruptor-ronquido\replica (pagina.html + vsl.md).
+         Mientras tanto: capa del producto + botón play que libera la oferta (botão, contador, aviso y garantía). -->
+    <div id="vsl">
+      <img class="capa" src="img/capa-7-minutos.jpg" alt="7 Minutos de Silencio">
+      <button class="play" id="play" type="button" aria-label="Ver la oferta">▶</button>
+    </div>
+
+    <!-- Mecánica estudiada: el contador, el botón, el aviso de moneda y la garantía solo aparecen
+         al liberar la oferta (clase vsl-cta en el body). El contador es la mecánica de la oferta
+         estudiada (10:00, reinicia al cero); el dono puede cambearla cuando suba el vídeo. -->
+    <p class="contador esconder">Cupo con precio especial por: <b id="reloj">10:00</b></p>
+    <!-- Checkout real del producto (Hotmart 9351306, oferta pytevrid — hotmart/cadastro.md).
+         El script de js/pagina.js añade los parámetros del anuncio (utm_*, fbclid, src, sck, xcod). -->
+    <a class="botao-compra esconder" id="botao" href="https://pay.hotmart.com/K109090698H?off=pytevrid">¡Compra 7 Minutos de Silencio por solo US$ 9,90! <span class="seta">➜</span></a>
+    <p class="aviso-moeda esconder">Valor convertido automáticamente a tu moneda local.</p>
+    <!-- Garantía REAL del producto: 7 días (cadastro.md), no la de 60 días de la oferta estudiada. -->
+    <div class="garantia esconder">
+      <img src="img/selo-garantia-7.svg" width="120" height="120" alt="Garantía de 7 días">
+      <p>Garantía de reembolso de 7 días</p>
+      <p class="garantia-desc">Pruébalo sin riesgo durante 7 días completos. Si por cualquier razón no quedas satisfecho, te devolvemos el dinero. Sin preguntas y sin complicaciones.</p>
+    </div>
+  </div>
+</section>
+
+<section class="referencias">
+  <!-- Marcas = las bases y editoras que publican los estudios citados abajo (PubMed indexa todos;
+       Chest va en ScienceDirect; AJRCCM y Cochrane son de Wiley; Sleep es de Oxford). -->
+  <h2>Referencias científicas:</h2>
+  <div class="marcas">
+    <span class="marca m-pubmed">PubMed</span>
+    <span class="marca m-sd">ScienceDirect</span>
+    <span class="marca m-wiley">WILEY</span>
+    <span class="marca m-oxford">OXFORD</span>
+  </div>
+  <!-- Los 4 estudios que sostienen la rutina (pesquisa/evidencia-e-regras.md, todos [C] confirmados). -->
+  <ol>
+    <li>Ieto V, Kayamori F, Montes MI, et al. "Effects of oropharyngeal exercises on snoring: a randomized trial." <em>Chest.</em> 2015;148(3):683–691.</li>
+    <li>Guimarães KC, Drager LF, Genta PR, Marcondes BF, Lorenzi-Filho G. "Effects of oropharyngeal exercises on patients with moderate obstructive sleep apnea syndrome." <em>Am J Respir Crit Care Med.</em> 2009;179(10):962–966.</li>
+    <li>Camacho M, Certal V, Abdullatif J, Zaghi S, Ruoff CM, Capasso R, Kushida CA. "Myofunctional therapy for snoring: systematic review and meta-analysis." <em>Sleep.</em> 2018;41(5):e169.</li>
+    <li>"Conservative therapies for primary snoring in adults: a systematic review." <em>Cochrane Database of Systematic Reviews.</em> 2020;(7):CD01283033.</li>
+  </ol>
+  <!-- Nota honesta (reglas B4/B5 y A6 de evidencia-e-regras.md): qué midió el estudio, promedio que varía,
+       y que el producto es contenido educativo, no tratamiento médico. -->
+  <p class="nota-honestidade">En el estudio de 2015, los participantes practicaron unos 8 minutos de ejercicios tres veces al día durante tres meses y, en promedio, roncaron cerca de un tercio menos veces y con menos intensidad. Es un promedio: los resultados varían de una persona a otra. Esta rutina es una adaptación para hacer en casa — una sesión de 7 minutos cada noche — y los efectos del estudio se construyen con constancia, durante semanas. Contenido educativo para adultos: no es un tratamiento médico, no diagnostica ni trata la apnea del sueño y no sustituye la consulta con un profesional de la salud.</p>
+</section>
+
+<section class="final">
+  <div class="rodape">
+    <!-- PENDIENTE (dono): enlaces de Contacto / Política / Términos (el original también los tenía sin definir). -->
+    <p>Este sitio no forma parte del sitio web de Facebook ni de Meta Platforms, Inc. Además, este sitio NO está respaldado por Facebook de ninguna manera. FACEBOOK es una marca registrada de Meta Platforms, Inc.</p>
+    <p><a href="#">Contacto</a><span class="sep">|</span><a href="#">Política de Privacidad</a><span class="sep">|</span><a href="#">Términos y Condiciones</a></p>
+  </div>
+</section>
+
+<script src="js/pagina.js"></script>
+</body>
+</html>

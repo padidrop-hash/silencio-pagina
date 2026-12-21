@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300" role="img" aria-label="Garantía de siete días">
+  <defs>
+    <linearGradient id="oro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe900"/>
+      <stop offset="1" stop-color="#c8961a"/>
+    </linearGradient>
+    <!-- arcos do texto (metaade do anel dourado: raio 127) -->
+    <path id="arco-topo" d="M 23 150 A 127 127 0 0 1 277 150"/>
+    <path id="arco-bajo" d="M 23 150 A 127 127 0 0 0 277 150"/>
+    <path id="estrella" d="M0,-9 L2.6,-2.8 L9,-2.8 L3.6,1.8 L5.6,8.4 L0,4.2 L-5.6,8.4 L-3.6,1.8 L-9,-2.8 L-2.6,-2.8 Z"/>
+  </defs>
+  <circle cx="150" cy="150" r="146" fill="url(#oro)"/>
+  <circle cx="150" cy="150" r="108" fill="#0a0a0a"/>
+  <!-- estrelas no anel dourado (mesmo estilo do selo de 60 dias studied em _raio-x) -->
+  <use href="#estrella" transform="translate(267.3,198.6)" fill="#0a0a0a"/>
+  <use href="#estrella" transform="translate(198.6,267.3)" fill="#0a0a0a"/>
+  <use href="#estrella" transform="translate(101.4,267.3)" fill="#0a0a0a"/>
+  <use href="#estrella" transform="translate(32.7,198.6)" fill="#0a0a0a"/>
+  <use href="#estrella" transform="translate(32.7,101.4)" fill="#0a0a0a"/>
+  <use href="#estrella" transform="translate(101.4,32.7)" fill="#0a0a0a"/>
+  <use href="#estrella" transform="translate(198.6,32.7)" fill="#0a0a0a"/>
+  <use href="#estrella" transform="translate(267.3,101.4)" fill="#0a0a0a"/>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="25" fill="#0a0a0a">
+    <textPath href="#arco-topo" startOffset="50%" text-anchor="middle">GARANTÍA</textPath>
+  </text>
+  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" fill="#0a0a0a">
+    <textPath href="#arco-bajo" startOffset="50%" text-anchor="middle">SIETE DÍAS</textPath>
+  </text>
+  <text x="150" y="166" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="98" fill="url(#oro)" text-anchor="middle">7</text>
+  <text x="150" y="206" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="30" letter-spacing="4" fill="url(#oro)" text-anchor="middle">DÍAS</text>
+</svg>
