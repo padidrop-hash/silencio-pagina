@@ -18,13 +18,13 @@
          "roncar menos" + "entrenar la vía aérea" es lo que los estudios (Ieto 2015, Guimarães 2009) mostraron como promedio. -->
     <h1>Haz esta <span class="amarelo">rutina de 7 minutos</span> cada noche para <em>entrenar</em> tu vía aérea y <span class="amarelo">roncar menos</span>.</h1>
 
-    <!-- PENDIENTE (dono, 20/12/2026): vídeo VSL. Cuando exista: poner el player en #vsl (ver js/pagina.js, videoSrc)
-         y liberar la oferta en el segundo del pitch. El comportamiento estudiado está en
-         D:\Projetos\Infoprodutos\_raio-x\interruptor-ronquido\replica (pagina.html + vsl.md).
-         Mientras tanto: capa del producto + botón play que libera la oferta (botão, contador, aviso y garantía). -->
+    <!-- Vídeo VSL (21/12/2026): mp4 del vídeo bajado de la oferta estudiada, transcodificado a
+         640×800 / ~83 MB con faststart (GitHub Pages limita 100 MB por archivo). El póster es la
+         portada del producto. El clic en play reproduce con sonido; la oferta se libera en el
+         segundo del pitch (js/pagina.js, CONFIG.pitch = 940 de 1166, comportamiento estudiado). -->
     <div id="vsl">
-      <img class="capa" src="img/capa-7-minutos.jpg" alt="7 Minutos de Silencio">
-      <button class="play" id="play" type="button" aria-label="Ver la oferta">▶</button>
+      <video id="video" poster="img/capa-7-minutos.jpg" preload="metadata" playsinline src="video/vsl.mp4" aria-label="Vídeo de la oferta"></video>
+      <button class="play" id="play" type="button" aria-label="Reproducir el vídeo">▶</button>
     </div>
 
     <!-- Mecánica estudiada: el contador, el botón, el aviso de moneda y la garantía solo aparecen

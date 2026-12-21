@@ -5,11 +5,13 @@
   var CONFIG = {
     /* Checkout do produto "7 Minutos de Silencio" (Hotmart 9351306, oferta pytevrid — hotmart/cadastro.md). */
     checkout: "https://pay.hotmart.com/K109090698H?off=pytevrid&checkoutMode=10",
-    /* PENDENTE (dono, 20/12/2026): URL do vídeo VSL. Vazio = capa parada; o clique na capa
-       libera a oferta (botão, contador, aviso e garantia). Quando o vídeo subir: trocar a capa
-       pelo player em #vsl e liberar a oferta no segundo do pitch (comportamento estudado em
+    /* VSL (21/12/2026): vídeo baixado da oferta estudada, transcodificado para 640×800 / ~83 MB
+       (limite do GitHub Pages é 100 MB por arquivo; original era 720×900 / 161,9 MB). O clique no
+       play toca com som; a oferta libera no segundo do pitch (comportamento estudado em
        _raio-x/interruptor-ronquido/replica/vsl.md: cta no segundo 940 de 1166). */
-    videoSrc: "",
+    videoSrc: "video/vsl.mp4",
+    /* Segundo do vídeo em que a oferta libera (mesma referência do pitch estudado). */
+    pitch: 940,
     /* Pixel do produto (cadastro.md: 1532876012054313; eventos do checkout já configurados na Hotmart). */
     pixelId: "1532876012054313",
     /* Contador "Cupo con precio especial por 10:00" — mesma mecânica da oferta estudada:
@@ -70,8 +72,7 @@
     })();
   }
 
-  /* --- Liberar a oferta: clique na capa ou ?cta=1 na URL.
-       Quando existir vídeo (videoSrc), o player libera no segundo do pitch em vez disso. --- */
+  /* --- Liberar a oferta: o vídeo no segundo do pitch, o clique na capa (sem vídeo) ou ?cta=1. --- */
   var liberado = false;
   function liberar() {
     if (liberado) return;
@@ -81,7 +82,6 @@
     if (track) track("track", "OfferViewed");
     try { armarSalida(); } catch (e) {}
   }
-  var play = document.getElementById("play");
   /* --- Pop-up de saída (21/12/2026; substitui o back redirect para /oferta/, que fica de reserva).
        Mesma oferta da /oferta/: Solo la rutina, US$ 5,90, oferta 3bcjf1u0 (dialog #salida no index.html).
        Só existe depois da oferta liberada (liberar() chama armarSalida()). Uma vez por sessão: a marca
@@ -183,7 +183,33 @@
     }
   }
 
+  /* --- Player: clique no play toca o vídeo com som (o gesto do clique permite áudio); a oferta
+       libera no segundo do pitch. Se o vídeo falhar ao carregar, o clique na capa libera a oferta
+       (reserva). Ao terminar, o botão volta para replays. --- */
+  var video = document.getElementById("video");
   var play = document.getElementById("play");
-  if (play && !CONFIG.videoSrc) play.addEventListener("click", liberar);
+  if (video && CONFIG.videoSrc && play) {
+    var falhou = false;
+    video.addEventListener("timeupdate", function () {
+      if (video.currentTime >= CONFIG.pitch) liberar();
+    });
+    video.addEventListener("ended", function () {
+      liberar();
+      play.hidden = false; /* replay disponível */
+    });
+    video.addEventListener("error", function () {
+      falhou = true;
+      try { video.removeAttribute("src"); } catch (e) {}
+    });
+    play.addEventListener("click", function () {
+      if (falhou) { liberar(); return; }
+      if (video.ended || video.currentTime >= video.duration - 0.5) { try { video.currentTime = 0; } catch (e) {} }
+      play.hidden = true;
+      var p = video.play();
+      if (p && p.catch) p.catch(function () { play.hidden = false; });
+    });
+  } else if (play) {
+    play.addEventListener("click", liberar);
+  }
   if (/[?&]cta=1\b/.test(location.search)) liberar();
 })();
