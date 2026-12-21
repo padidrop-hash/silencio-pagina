@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7 Minutos de Silencio · Solo la rutina</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/funil.css">
+</head>
+<body>
+
+<!-- Oferta de saída (back redirect) — 21/12/2026.
+     Chega aqui quem aperta "voltar" na página principal (js/pagina.js).
+     Hotmart 9351306, oferta 3bcjf1u0 "Solo la rutina", US$ 5,90, turma kOXlg2LdOW:
+     vê só os módulos "Empieza aquí" (Bienvenida + guía PDF) e "Tus audios" (2 MP3); o módulo "Bonos" fica de fora
+     (hotmart/cadastro.md, seção IDs). Textos dos itens tirados da descrição longa do produto no mesmo arquivo.
+     A lista riscada mostra só o que fica de fora (única comparação permitida). -->
+
+<main class="pagina">
+
+  <header class="cabeza">
+    <h1>¿Te vas? <span class="acento">Si US$&nbsp;9,90 no te cierra, puedes empezar solo con la rutina por US$&nbsp;5,90.</span></h1>
+    <p class="bajada">Es la misma rutina guiada de 7 minutos, con la guía y los dos audios. Lo que queda afuera son los 3 bonos.</p>
+  </header>
+
+  <section class="bloque">
+    <h2>Qué incluye</h2>
+    <ul class="incluye">
+      <li><b>Guía principal en PDF</b>, para leer en el celular: los 7 pasos ilustrados y el plan de 12 semanas. Empieza con unas preguntas para saber si conviene hablar con un médico antes.</li>
+      <li><b>Audio «La rutina»</b> <span class="dur">· 7 min</span>: los 7 minutos de cada noche; la voz cuenta las repeticiones por ti.</li>
+      <li><b>Audio «Tu primera noche»</b> <span class="dur">· unos 11 min</span>: cada paso explicado con calma para aprenderlo.</li>
+    </ul>
+
+    <p class="subtitulo-lista">No incluye (está en la versión de US$&nbsp;9,90):</p>
+    <ul class="fuera">
+      <li><s>Bono: Calendario de 12 semanas para marcar y medir tu avance</s></li>
+      <li><s>Bono: Guía para tu pareja</s></li>
+      <li><s>Bono: Noches difíciles (viajes, resfriado, cenas con alcohol)</s></li>
+    </ul>
+  </section>
+
+  <section class="oferta" aria-labelledby="oferta-nombre">
+    <p class="nombre" id="oferta-nombre">7 Minutos de Silencio · Solo la rutina</p>
+    <p class="precio"><small>US$</small>5,90</p>
+    <p class="detalle">Pago único. Valor convertido automáticamente a tu moneda local.</p>
+
+    <!-- Reaproveita o estilo do botão do funil (#hotmart-oferta em css/funil.css): .boton-si = botão, link comum = texto discreto.
+         O script abaixo repassa os parâmetros do anúncio (utm_*, fbclid, src, sck, xcod) para o checkout. -->
+    <div id="hotmart-oferta">
+      <a class="boton-si" id="botao" href="https://pay.hotmart.com/K109090698H?off=3bcjf1u0">Quiero solo la rutina por US$&nbsp;5,90</a>
+      <a id="volver" href="/">Volver a la página</a>
+    </div>
+
+    <p class="garantia"><b>Garantía de 7 días de Hotmart:</b> si no te sirve, pides el reembolso dentro de los 7 días.</p>
+  </section>
+
+  <div class="aviso">
+    <p>Contenido educativo para adultos: no es un tratamiento médico, no diagnostica ni trata la apnea del sueño y no sustituye la consulta con un profesional de la salud. No promete un resultado: los resultados varían de una persona a otra.</p>
+    <p>Las voces de los audios son sintéticas.</p>
+  </div>
+
+</main>
+
+<footer class="pie">
+  <p>Vendido por OAK EMPREENDIMENTOS DIGITAIS LTDA a través de Hotmart.</p>
+  <p>Este sitio no forma parte del sitio web de Facebook ni de Meta Platforms, Inc. FACEBOOK es una marca registrada de Meta Platforms, Inc.</p>
+</footer>
+
+<script src="../js/funil.js"></script>
+<script>
+/* Oferta de saída: marca a sessão (a página principal não redireciona de novo),
+   repassa os parâmetros do anúncio para o checkout e faz o "Volver a la página" sem voltar a redirecionar. */
+(function () {
+  var SALIDA = "sms_salida";
+  function marcar() { try { sessionStorage.setItem(SALIDA, "1"); } catch (e) {} }
+  marcar();
+  var PERMITIDOS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "src", "sck", "xcod"];
+  try {
+    var botao = document.getElementById("botao");
+    var q = new URLSearchParams(location.search);
+    var u = new URL(botao.getAttribute("href"));
+    var mudou = false;
+    PERMITIDOS.forEach(function (k) { var v = q.get(k); if (v) { u.searchParams.set(k, v); mudou = true; } });
+    if (mudou) botao.href = u.toString();
+  } catch (e) {}
+  try {
+    var volver = document.getElementById("volver");
+    volver.href = "/" + location.search;
+    volver.addEventListener("click", function (ev) {
+      marcar();
+      try { ev.preventDefault(); location.replace(volver.href); } catch (e) { location.href = volver.href; }
+    });
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

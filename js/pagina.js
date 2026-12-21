@@ -83,4 +83,30 @@
   var play = document.getElementById("play");
   if (play && !CONFIG.videoSrc) play.addEventListener("click", liberar);
   if (/[?&]cta=1\b/.test(location.search)) liberar();
+
+  /* --- Back redirect (21/12/2026): ao apertar "voltar", vai para a oferta de saída /oferta/
+       (Solo la rutina, US$ 5,90, oferta 3bcjf1u0), levando a query string (utm_*, fbclid...).
+       Uma vez por sessão: a marca "sms_salida" no sessionStorage é gravada ao redirecionar,
+       pela página /oferta/ (ao abrir e no link "Volver a la página") e no clique do botão de compra.
+       A entrada original vira "base" (replaceState) e por cima entra uma cópia (pushState): só a
+       volta para a base redireciona, então âncoras internas (#...) não disparam o redirect.
+       Obs.: no Chrome, se a pessoa não tocou em nada da página, o botão "voltar" pode pular a
+       entrada criada pelo script (proteção do navegador) e sair direto, sem redirect. --- */
+  try {
+    var SALIDA = "sms_salida";
+    var marcarSalida = function () { try { sessionStorage.setItem(SALIDA, "1"); } catch (e) {} };
+    if (botao) botao.addEventListener("click", marcarSalida);
+    if (!sessionStorage.getItem(SALIDA) && window.history && history.pushState) {
+      history.replaceState({ smsBase: 1 }, "", location.href);
+      history.pushState({ smsTopo: 1 }, "", location.href);
+      window.addEventListener("popstate", function (ev) {
+        try {
+          if (!ev.state || !ev.state.smsBase) return;
+          if (sessionStorage.getItem(SALIDA)) return;
+          marcarSalida();
+          location.replace("/oferta/" + location.search);
+        } catch (e) {}
+      });
+    }
+  } catch (e) {}
 })();
