@@ -4,7 +4,7 @@
 (function () {
   var CONFIG = {
     /* Checkout do produto "7 Minutos de Silencio" (Hotmart 9351306, oferta pytevrid — hotmart/cadastro.md). */
-    checkout: "https://pay.hotmart.com/K109090698H?off=pytevrid",
+    checkout: "https://pay.hotmart.com/K109090698H?off=pytevrid&checkoutMode=10",
     /* PENDENTE (dono, 20/12/2026): URL do vídeo VSL. Vazio = capa parada; o clique na capa
        libera a oferta (botão, contador, aviso e garantia). Quando o vídeo subir: trocar a capa
        pelo player em #vsl e liberar a oferta no segundo do pitch (comportamento estudado em
