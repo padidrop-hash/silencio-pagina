@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Por qué roncas? — Test de 30 segundos</title>
+<meta name="robots" content="noindex, nofollow">
+<!-- Mini quiz antes da VSL (23/12/2026, pedido do dono). Publicado em /quiz/.
+     Fluxo: anúncio -> /quiz/ (a 1ª pergunta já na abertura; 7 perguntas) -> tela "por eso no te funcionó"
+     depois da pergunta do que já tentou -> "analisando" -> resultado -> VSL (../?quiz=1).
+     Os parâmetros do anúncio (utm_*, fbclid, src, sck, xcod) seguem no link da VSL.
+     Pixel: PageView e ViewContent (no resultado) pelo pixel e pelo servidor de eventos, com o mesmo
+     eventID; QuizPaso (por etapa) e QuizVerVideo só no pixel (LEIA-ME-eventos.md).
+     Regras de honestidade: o resultado é um "perfil" educativo, não diagnóstico; o dado do estudo é o
+     mesmo da nota da página de vendas; quem marca sinais de apneia recebe o aviso para consultar. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700;800;900&family=Inter:wght@700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { font-family: 'Mulish', Arial, sans-serif; color: #333; background: #0b78be; }
+.app { max-width: 500px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; padding: 14px 16px 28px; }
+.barra { height: 8px; background: rgba(255,255,255,.25); border-radius: 8px; overflow: hidden; margin: 4px 0 18px; }
+.barra i { display: block; height: 100%; width: 0; background: #ffe900; border-radius: 8px; transition: width .35s ease; }
+.passo-n { color: #d9ecfa; font-weight: 700; font-size: 14px; margin: 0 0 6px; text-align: center; }
+.tela { display: none; flex: 1; flex-direction: column; animation: entra .25s ease-out; }
+.tela.ativa { display: flex; }
+@keyframes entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+h1, h2 { color: #fff; text-align: center; font-weight: 800; margin: 0 0 14px; text-shadow: 0 2px 3px rgba(0,0,0,.3); text-wrap: balance; }
+h1 { font-size: clamp(28px, 7.4vw, 38px); line-height: 1.18; }
+h2 { font-size: clamp(23px, 6.2vw, 30px); line-height: 1.2; }
+.amarelo { color: #ffe900; }
+.sub b { color: #fff; display: block; margin-top: 12px; font-size: 1.1em; }
+.sub { color: #f0f7fd; text-align: center; font-size: clamp(16px, 4.4vw, 18px); line-height: 1.45; margin: 0 0 22px; }
+.opcoes { display: grid; gap: 12px; }
+.op { display: flex; align-items: center; gap: 12px; width: 100%; padding: 16px 18px; border: 0; border-radius: 14px;
+  background: #fff; color: #222; font: 700 clamp(16px, 4.5vw, 18px)/1.3 'Mulish', Arial, sans-serif; text-align: left; cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0,0,0,.18); transition: transform .12s, background .12s; }
+.op:hover { transform: translateY(-1px); }
+.op:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.18); }
+.op .ic { font-size: 24px; line-height: 1; flex: none; width: 30px; text-align: center; }
+.op.marcada { background: #fff7c2; outline: 3px solid #ffe900; }
+.op:focus-visible, .botao:focus-visible { outline: 3px solid #ffe900; outline-offset: 3px; }
+.botao { display: block; width: 100%; margin: 22px 0 0; padding: 17px 20px; border: 0; border-radius: 14px; background: #ffd21c; color: #111;
+  font: 700 clamp(17px, 4.6vw, 20px)/1.35 'Inter', Arial, sans-serif; text-align: center; text-decoration: none; cursor: pointer;
+  box-shadow: 0 6px 0 #b8900a, 0 14px 26px rgba(0,0,0,.35); }
+.botao[disabled] { opacity: .5; cursor: default; }
+.pulsa { animation: pulsar 1.6s ease-in-out infinite; }
+@keyframes pulsar { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+.selos { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin: 18px 0 0; color: #e3f1fb; font-size: 14px; font-weight: 700; }
+.nota { color: #cfe5f6; font-size: 12.5px; line-height: 1.4; text-align: center; margin: auto 0 0; padding-top: 26px; }
+.prova { background: #fff; border-radius: 16px; padding: 16px 18px; box-shadow: 0 10px 26px rgba(0,0,0,.25); font-size: 16px; line-height: 1.5; }
+.prova p { margin: 0 0 10px; }
+.prova p:last-child { margin: 0; }
+.prova .dado { background: #eef6fd; border-left: 4px solid #0b78be; padding: 10px 12px; border-radius: 0 10px 10px 0; }
+.prova .dado b { color: #0b78be; font-size: 1.15em; }
+.prova small { display: block; margin-top: 6px; color: #666; font-size: 12.5px; line-height: 1.4; }
+/* analisando */
+.carga { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.carga ul { list-style: none; padding: 0; margin: 18px auto 0; max-width: 360px; color: #fff; font-size: 17px; line-height: 1.4; }
+.carga li { padding: 8px 0 8px 34px; position: relative; opacity: .35; transition: opacity .3s; }
+.carga li.ok { opacity: 1; }
+.carga li::before { content: ""; position: absolute; left: 0; top: 9px; width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid #fff; }
+.carga li.ok::before { background: #ffe900; border-color: #ffe900; }
+.carga li.ok::after { content: ""; position: absolute; left: 6px; top: 14px; width: 8px; height: 5px; border-left: 2.5px solid #0b78be; border-bottom: 2.5px solid #0b78be; transform: rotate(-45deg); }
+/* resultado */
+.cartao { background: #fff; border-radius: 16px; padding: 18px 18px 14px; box-shadow: 0 10px 26px rgba(0,0,0,.25); }
+.cartao .rot { font: 700 12px/1.3 'Inter', Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #0b78be; margin: 0 0 6px; }
+.cartao h3 { margin: 0 0 10px; font-size: 21px; line-height: 1.25; color: #111; font-weight: 900; }
+.cartao p { margin: 0 0 10px; font-size: 16px; line-height: 1.5; }
+.cartao ul { margin: 0 0 10px; padding: 0; list-style: none; }
+.cartao li { position: relative; padding: 4px 0 4px 26px; font-size: 15.5px; line-height: 1.45; }
+.cartao li::before { content: "•"; position: absolute; left: 8px; top: 2px; color: #d42424; font-size: 22px; line-height: 1; }
+.cartao .boa { background: #eef6fd; border-left: 4px solid #0b78be; padding: 10px 12px; border-radius: 0 10px 10px 0; font-weight: 700; color: #123; }
+.alerta { margin: 14px 0 0; background: #fff3f3; border: 2px solid #d42424; border-radius: 12px; padding: 12px 14px; font-size: 14.5px; line-height: 1.45; color: #5a1010; }
+.alerta b { color: #b11c1c; }
+.medidor { margin: 6px 0 14px; }
+.medidor .trilho { height: 12px; border-radius: 12px; background: linear-gradient(90deg, #39b54a, #ffd21c 50%, #d42424); position: relative; }
+.medidor .ponto { position: absolute; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #fff; border: 4px solid #111; transition: left 1s ease; left: 0; }
+.medidor .legenda { display: flex; justify-content: space-between; font-size: 12.5px; color: #666; margin-top: 6px; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .tela, .pulsa { animation: none; } .barra i, .medidor .ponto { transition: none; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="barra" aria-hidden="true"><i id="barra"></i></div>
+  <p class="passo-n" id="passo-n" aria-live="polite"></p>
+
+  <!-- Perguntas: geradas pelo script a partir de PERGUNTAS -->
+  <div id="perguntas"></div>
+
+  <!-- Depois da pergunta "qué probaste": por que não funcionou + o dado do estudo (mesmo da página de vendas) -->
+  <section class="tela" data-tela="prova">
+    <h2 id="prova-titulo">Por eso no te funcionó</h2>
+    <div class="prova">
+      <p id="prova-texto"></p>
+      <p>El ronquido casi siempre nace más adentro: en la garganta, cuando sus músculos se aflojan al dormir.</p>
+      <p class="dado">En un estudio publicado en la revista <i>Chest</i> (2015), adultos que entrenaron esos músculos roncaron, en promedio, <b>cerca de un tercio menos veces</b>.
+        <small>Ieto V, et al. Chest. 2015;148(3):683–691. Es un promedio: los resultados varían.</small></p>
+    </div>
+    <button class="botao" type="button" data-acao="seguir">Continuar ➜</button>
+  </section>
+
+  <!-- Analisando -->
+  <section class="tela" data-tela="carga">
+    <div class="carga">
+      <h2>Analizando tus respuestas…</h2>
+      <ul id="carga-lista">
+        <li>Tu postura al dormir</li>
+        <li>Cómo respiras de noche</li>
+        <li>Hace cuánto roncas</li>
+        <li>Armando tu perfil</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Resultado -->
+  <section class="tela" data-tela="resultado">
+    <h2>Tu <span class="amarelo">«interruptor del ronquido»</span> está encendido</h2>
+    <div class="cartao">
+      <p class="rot">Tu perfil: ronquido por garganta relajada</p>
+      <div class="medidor"><div class="trilho"><span class="ponto" id="ponto"></span></div>
+        <div class="legenda"><span>Leve</span><span>Moderado</span><span>Fuerte</span></div></div>
+      <h3>Lo que tus respuestas muestran</h3>
+      <ul id="motivos"></ul>
+      <p>Cuando te duermes, los músculos de la garganta se aflojan, el paso del aire se estrecha y los tejidos vibran. Ese es el «interruptor» que se enciende cada noche.</p>
+      <p class="boa">La buena noticia: son músculos. Y hay una forma de entrenarlos en 7 minutos, sin aparatos, sin sprays y sin cirugía.</p>
+      <p>Preparé un video corto que muestra el truco paso a paso. Míralo ahora, mientras tu resultado está abierto.</p>
+      <div class="alerta" id="alerta" hidden><b>Importante:</b> marcaste que alguien te vio dejar de respirar o que te duermes de día sin querer. Eso puede ser señal de apnea del sueño: consulta a un médico. La rutina del video no trata la apnea.</div>
+    </div>
+    <a class="botao pulsa" id="ir-vsl" href="../?quiz=1">Ver el video del truco ➜</a>
+    <p class="nota">Perfil educativo según tus respuestas, no un diagnóstico. Los resultados varían de una persona a otra.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  // Perguntas. "pts" soma no medidor; "motivo" vira uma linha do resultado; "prova" é o texto da tela seguinte.
+  var PERGUNTAS = [
+    { id: "edad", t: "¿Cuál es tu edad?", ops: [
+      { ic: "🧑", t: "18 a 34 años", pts: 1 },
+      { ic: "🧔", t: "35 a 44 años", pts: 2 },
+      { ic: "👨‍🦳", t: "45 a 54 años", pts: 3, motivo: "Con los años, los músculos de la garganta pierden tono." },
+      { ic: "👴", t: "55 años o más", pts: 4, motivo: "Con los años, los músculos de la garganta pierden tono." } ] },
+    { id: "tiempo", t: "¿Hace cuánto tiempo roncas?", ops: [
+      { ic: "🌱", t: "Menos de 1 año", pts: 1 },
+      { ic: "📅", t: "De 1 a 5 años", pts: 2 },
+      { ic: "⏳", t: "Más de 5 años", pts: 4, motivo: "Roncas hace años: no se va a ir solo." } ] },
+    { id: "postura", t: "¿En qué posición sueles dormir?", ops: [
+      { ic: "🛌", t: "Boca arriba", pts: 4, motivo: "Duermes boca arriba: la lengua cae hacia atrás y estrecha el paso del aire." },
+      { ic: "↪️", t: "De lado", pts: 1 },
+      { ic: "⬇️", t: "Boca abajo", pts: 2 },
+      { ic: "🔄", t: "Me muevo toda la noche", pts: 3 } ] },
+    { id: "boca", t: "¿Te despiertas con la boca seca?", ops: [
+      { ic: "🏜️", t: "Sí, casi siempre", pts: 4, motivo: "Te despiertas con la boca seca: respiras por la boca de noche." },
+      { ic: "🌤️", t: "A veces", pts: 2 },
+      { ic: "💧", t: "No", pts: 0 } ] },
+    { id: "molesta", t: "¿Qué es lo que más te molesta de roncar?", ops: [
+      { ic: "💔", t: "Mi pareja no duerme (o se fue a otro cuarto)", pts: 4, motivo: "Tu ronquido ya le quita el descanso a tu pareja." },
+      { ic: "😳", t: "Me da vergüenza dormir fuera de casa", pts: 3, motivo: "El ronquido ya te condiciona: viajes, visitas, siestas." },
+      { ic: "😴", t: "Me levanto cansado", pts: 3, motivo: "Te levantas cansado aunque duermas tus horas." },
+      { ic: "❤️‍🩹", t: "Me preocupa mi salud", pts: 2, motivo: "Te preocupa lo que el ronquido dice de tu salud." } ] },
+    { id: "probo", t: "¿Ya probaste algo para dejar de roncar?", prova: true, ops: [
+      { ic: "🩹", t: "Tiras nasales o sprays", pts: 2, prova: "Las tiras y los sprays actúan en la nariz.", motivo: "Lo que probaste actúa en la nariz, no en la garganta." },
+      { ic: "🛏️", t: "Almohadas especiales", pts: 2, prova: "Las almohadas cambian la postura, pero no entrenan ningún músculo.", motivo: "Lo que probaste cambia la postura, pero no entrena la garganta." },
+      { ic: "🦷", t: "Aparatos o boquillas", pts: 2, prova: "Los aparatos sostienen la mandíbula solo mientras los llevas puestos.", motivo: "Lo que probaste sostiene la mandíbula, pero no entrena la garganta." },
+      { ic: "🚫", t: "Nada todavía", pts: 1, provaTitulo: "Mejor así: vas directo a la causa", prova: "Tiras, sprays, almohadas y aparatos actúan por fuera: en la nariz, la postura o la mandíbula." } ] },
+    { id: "alerta", t: "Última: ¿alguien te vio dejar de respirar mientras dormías, o te quedas dormido de día sin querer?", ops: [
+      { ic: "⚠️", t: "Sí", pts: 3, alerta: true },
+      { ic: "✅", t: "No", pts: 0 },
+      { ic: "❓", t: "No sé", pts: 1 } ] }
+  ];
+  var MAX = PERGUNTAS.reduce(function (s, p) { return s + Math.max.apply(null, p.ops.map(function (o) { return o.pts; })); }, 0);
+  var PERMITIDOS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "src", "sck", "xcod"];
+
+  /* --- Pixel + servidor de eventos: mesmo padrão de js/pagina.js (PageView e ViewContent com eventID nos dois). --- */
+  var PIXEL = "1532876012054313", EVENTOS = "https://eventos.vbuenos.com/silencio/e";
+  function cookie(n) { var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? m[1] : null; }
+  function gravar(n, v) { document.cookie = n + "=" + v + "; path=/; max-age=7776000; SameSite=Lax"; }
+  function idsMeta() {
+    var agora = Date.now(), fbp = cookie("_fbp"), fbc = cookie("_fbc"), clid = null;
+    if (!fbp) { fbp = "fb.1." + agora + "." + Math.floor(Math.random() * 1e10); gravar("_fbp", fbp); }
+    try { clid = new URLSearchParams(location.search).get("fbclid"); } catch (e) {}
+    if (clid && /^[A-Za-z0-9_-]{1,500}$/.test(clid) && !(fbc && fbc.slice(-clid.length - 1) === "." + clid)) { fbc = "fb.1." + agora + "." + clid; gravar("_fbc", fbc); }
+    return { fbp: fbp, fbc: fbc };
+  }
+  function novoId() { try { return crypto.randomUUID().replace(/-/g, ""); } catch (e) {} return Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
+  var local = location.protocol === "file:" || /^(localhost|127\.|\[::1\]$|$)/.test(location.hostname) || location.protocol.indexOf("http") !== 0;
+  var ids = null;
+  if (!local) {
+    ids = idsMeta();
+    var n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+    window._fbq = n; n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
+    var sc = document.createElement("script"); sc.async = true; sc.src = "https://connect.facebook.net/en_US/fbevents.js"; document.head.appendChild(sc);
+    fbq("init", PIXEL);
+  }
+  // evento padrão: pixel + servidor (o servidor só aceita PageView, ViewContent e InitiateCheckout)
+  function padrao(nome, dados) {
+    if (local) return;
+    var id = novoId();
+    fbq("track", nome, dados || {}, { eventID: id });
+    var corpo = { event_name: nome, event_id: id, event_source_url: location.href.split("#")[0], custom_data: {} };
+    if (ids.fbp) corpo.fbp = ids.fbp;
+    if (ids.fbc) corpo.fbc = ids.fbc;
+    try { fetch(EVENTOS, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain" }, body: JSON.stringify(corpo) }).catch(function () {}); } catch (e) {}
+  }
+  function proprio(nome, dados) { if (!local) try { fbq("trackCustom", nome, dados || {}); } catch (e) {} }
+  padrao("PageView");
+
+  /* --- Telas --- */
+  var caixa = document.getElementById("perguntas");
+  PERGUNTAS.forEach(function (p, i) {
+    var s = document.createElement("section");
+    s.className = "tela"; s.dataset.tela = "q" + i;
+    // a 1ª pergunta é a abertura: promessa + pergunta na mesma tela (um clique a menos)
+    var topo = i === 0
+      ? '<h1>¿Por qué roncas? <span class="amarelo">Descúbrelo en 30 segundos</span></h1><p class="sub">7 toques y ves qué enciende tu ronquido y cómo empezar a apagarlo esta misma noche. <b>Para empezar: ¿' + p.t.charAt(1).toLowerCase() + p.t.slice(2) + '</b></p>'
+      : '<h2>' + p.t + '</h2>';
+    s.innerHTML = topo + '<div class="opcoes" role="group" aria-label="' + p.t.replace(/"/g, "") + '">' +
+      p.ops.map(function (o, k) { return '<button class="op" type="button" data-q="' + i + '" data-k="' + k + '"><span class="ic" aria-hidden="true">' + o.ic + '</span><span>' + o.t + '</span></button>'; }).join("") + '</div>' +
+      (i === 0 ? '<div class="selos"><span>⏱ 30 segundos</span><span>🔒 Anónimo</span><span>✔ Gratis</span></div><p class="nota">Test educativo. No es un diagnóstico médico.</p>' : '');
+    caixa.appendChild(s);
+  });
+
+  var resp = {}, depoisDaProva = null;
+  var barra = document.getElementById("barra"), passoN = document.getElementById("passo-n");
+  function mostra(nome, n) {
+    document.querySelectorAll(".tela").forEach(function (t) { t.classList.toggle("ativa", t.dataset.tela === nome); });
+    var m = /^q(\d+)$/.exec(nome);
+    if (m) n = +m[1];
+    // a barra já começa com um pedaço cheio: a pessoa sente que já começou
+    barra.style.width = (n == null ? 100 : 12 + n / PERGUNTAS.length * 88) + "%";
+    passoN.textContent = m && n > 0 ? "Pregunta " + (n + 1) + " de " + PERGUNTAS.length : "";
+    window.scrollTo(0, 0);
+    var foco = document.querySelector(".tela.ativa h1, .tela.ativa h2");
+    if (foco && nome !== "q0") { foco.tabIndex = -1; foco.focus({ preventScroll: true }); }
+  }
+  function proxima(i) { i + 1 < PERGUNTAS.length ? mostra("q" + (i + 1)) : analisa(); }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("button, a");
+    if (!b) return;
+    if (b.id === "ir-vsl") return proprio("QuizVerVideo");
+    if (b.dataset.acao === "seguir") return proxima(depoisDaProva);
+    if (b.dataset.q == null) return;
+    var i = +b.dataset.q, p = PERGUNTAS[i], o = p.ops[+b.dataset.k];
+    resp[p.id] = +b.dataset.k;
+    b.classList.add("marcada");
+    proprio("QuizPaso", { paso: i + 1, pregunta: p.id });
+    setTimeout(function () {
+      if (!p.prova) return proxima(i);
+      depoisDaProva = i;
+      document.getElementById("prova-titulo").textContent = o.provaTitulo || "Por eso no te funcionó";
+      document.getElementById("prova-texto").textContent = o.prova;
+      mostra("prova", i + 1);
+    }, 220);
+  });
+
+  function analisa() {
+    mostra("carga");
+    var itens = document.querySelectorAll("#carga-lista li");
+    itens.forEach(function (li, k) { setTimeout(function () { li.classList.add("ok"); }, 600 * (k + 1)); });
+    setTimeout(resultado, 600 * itens.length + 500);
+  }
+
+  function resultado() {
+    var pts = 0, motivos = [], alerta = false;
+    PERGUNTAS.forEach(function (p) {
+      var o = p.ops[resp[p.id]]; if (!o) return;
+      pts += o.pts; if (o.motivo) motivos.push(o.motivo); if (o.alerta) alerta = true;
+    });
+    if (!motivos.length) motivos.push("Tu ronquido aparece cuando los músculos de la garganta se relajan al dormir.");
+    document.getElementById("motivos").innerHTML = motivos.slice(0, 4).map(function (m) { return "<li>" + m + "</li>"; }).join("");
+    document.getElementById("alerta").hidden = !alerta;
+    mostra("resultado");
+    // medidor: nunca abaixo de 30% (quem chegou aqui ronca) nem acima de 95%
+    var pct = Math.round(30 + pts / MAX * 65);
+    setTimeout(function () { document.getElementById("ponto").style.left = pct + "%"; }, 150);
+    // link da VSL: repassa os parâmetros do anúncio
+    var q = new URLSearchParams(location.search), sai = new URLSearchParams();
+    PERMITIDOS.forEach(function (k) { if (q.get(k)) sai.set(k, q.get(k)); });
+    sai.set("quiz", "1");
+    document.getElementById("ir-vsl").href = "../?" + sai.toString();
+    padrao("ViewContent", { content_name: "quiz_resultado" });
+  }
+
+  mostra("q0");
+})();
+</script>
+</body>
+</html>

@@ -17,6 +17,10 @@ h1 {
   text-shadow: 0 2px 3px rgba(0,0,0,.35);
 }
 h1 .amarelo { color: #ffe900; }
+/* Faixa para quem chega do quiz (?quiz=1). */
+.de-quiz { margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: #fff7c2; color: #222; text-align: center;
+  font-size: clamp(15px, 4.1vw, 17px); line-height: 1.4; }
+.de-quiz b { color: #0b78be; }
 h1 em { font-style: italic; }
 
 /* Lugar do vídeo (4:5): o player é <video> (poster = capa do produto) + botão play. O vídeo

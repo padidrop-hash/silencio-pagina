@@ -88,6 +88,9 @@
     enviarServidor("PageView", idPv, ids);
   }
 
+  /* Quem chega do /quiz/ vê a faixa com o resultado (index.html, #de-quiz). */
+  try { if (/[?&]quiz=1\b/.test(location.search)) document.getElementById("de-quiz").hidden = false; } catch (e) {}
+
   /* --- Link do checkout: mantém os parâmetros da página (utm_*, fbclid, src, sck, xcod) --- */
   var botao = document.getElementById("botao");
   try {
