@@ -20,8 +20,24 @@
     return function () { window.fbq.apply(null, arguments); };
   }
 
-  if (PIXEL_ID) {
+  /* 23/12/2026: o PageView também vai ao servidor de eventos (API de Conversões) com o mesmo eventID,
+     igual a js/pagina.js; conferência local não liga o pixel. */
+  function leerCookie(n) {
+    var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)"));
+    return m ? m[1] : null;
+  }
+  var local = location.protocol === "file:" || /^(localhost|127\.|\[::1\]$)/.test(location.hostname);
+  if (PIXEL_ID && !local) {
     var track = inyectarFbq(PIXEL_ID);
-    track("track", "PageView");
+    var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+    track("track", "PageView", {}, { eventID: id });
+    var corpo = { event_name: "PageView", event_id: id, event_source_url: location.href.split("#")[0], custom_data: {} };
+    var fbp = leerCookie("_fbp"), fbc = leerCookie("_fbc");
+    if (fbp) corpo.fbp = fbp;
+    if (fbc) corpo.fbc = fbc;
+    try {
+      fetch("https://eventos.vbuenos.com/silencio/e", { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain" }, body: JSON.stringify(corpo) })
+        .catch(function () {});
+    } catch (e) {}
   }
 })();

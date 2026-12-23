@@ -38,8 +38,55 @@
     window.fbq("init", id);
     return function () { window.fbq.apply(null, arguments); };
   }
+  /* --- API de Conversões (23/12/2026): o PageView vai pelo pixel e pelo servidor de eventos
+     (VPS, serviço eventos-silencio; ronquido/LEIA-ME-eventos.md) com o mesmo eventID: a Meta conta uma vez.
+     O servidor só aceita PageView, ViewContent e InitiateCheckout; os eventos próprios seguem só no pixel. --- */
+  var EVENTOS = "https://eventos.vbuenos.com/silencio/e";
+  function leerCookie(n) {
+    var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)"));
+    return m ? m[1] : null;
+  }
+  function gravarCookie(n, v) {
+    document.cookie = n + "=" + v + "; path=/; max-age=7776000; SameSite=Lax";
+  }
+  /* _fbp e _fbc no formato da Meta, gravados antes do pixel carregar (ele reaproveita os que já existem). */
+  function idsMeta() {
+    var agora = Date.now();
+    var fbp = leerCookie("_fbp");
+    if (!fbp) { fbp = "fb.1." + agora + "." + Math.floor(Math.random() * 1e10); gravarCookie("_fbp", fbp); }
+    var fbc = leerCookie("_fbc");
+    var clid = null;
+    try { clid = new URLSearchParams(location.search).get("fbclid"); } catch (e) {}
+    if (clid && /^[A-Za-z0-9_-]{1,500}$/.test(clid) && !(fbc && fbc.slice(-clid.length - 1) === "." + clid)) {
+      fbc = "fb.1." + agora + "." + clid; gravarCookie("_fbc", fbc);
+    }
+    return { fbp: fbp, fbc: fbc };
+  }
+  function novoId() {
+    try { return crypto.randomUUID().replace(/-/g, ""); } catch (e) {}
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+  }
+  function enviarServidor(evento, id, ids) {
+    var corpo = { event_name: evento, event_id: id, event_source_url: location.href.split("#")[0], custom_data: {} };
+    if (ids.fbp) corpo.fbp = ids.fbp;
+    if (ids.fbc) corpo.fbc = ids.fbc;
+    /* text/plain evita o preflight; keepalive deixa o envio terminar mesmo se a pessoa sair. */
+    try {
+      fetch(EVENTOS, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain" }, body: JSON.stringify(corpo) })
+        .catch(function () {});
+    } catch (e) {}
+  }
+
+  /* Conferência local (127.0.0.1, localhost, arquivo) não liga o pixel: não suja os dados da Meta. */
+  var local = location.protocol === "file:" || /^(localhost|127\.|\[::1\]$)/.test(location.hostname);
   var track = null;
-  if (CONFIG.pixelId) { track = inyectarFbq(CONFIG.pixelId); track("track", "PageView"); }
+  if (CONFIG.pixelId && !local) {
+    var ids = idsMeta();
+    track = inyectarFbq(CONFIG.pixelId);
+    var idPv = novoId();
+    track("track", "PageView", {}, { eventID: idPv });
+    enviarServidor("PageView", idPv, ids);
+  }
 
   /* --- Link do checkout: mantém os parâmetros da página (utm_*, fbclid, src, sck, xcod) --- */
   var botao = document.getElementById("botao");
