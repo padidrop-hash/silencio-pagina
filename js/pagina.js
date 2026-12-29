@@ -241,8 +241,13 @@
   var play = document.getElementById("play");
   if (video && CONFIG.videoSrc && play) {
     var falhou = false;
+    var barra = document.getElementById("barra");
     video.addEventListener("timeupdate", function () {
       if (video.currentTime >= CONFIG.pitch) liberar();
+      /* Barra vermelha: mesma curva do player estudado (replica/vsl.md), 100 x raiz(1 - (x-1)^2):
+         com 10% do vídeo mostra 44%, com 50% mostra 87%, e fecha em 100% no fim. */
+      var x = video.duration ? Math.min(1, video.currentTime / video.duration) : 0;
+      if (barra) barra.style.transform = "scaleX(" + Math.sqrt(1 - (x - 1) * (x - 1)) + ")";
     });
     video.addEventListener("ended", function () {
       liberar();

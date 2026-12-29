@@ -38,6 +38,11 @@ h1 em { font-style: italic; }
 /* O vídeo preenche o lugar (mesma proporção 4:5); o poster (capa) aparece antes do play. */
 #vsl video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
 
+/* Barra vermelha no pé do vídeo (29/12/2026): a largura vem do js/pagina.js; não recebe clique. */
+#vsl .barra { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; background: rgba(255,255,255,.28); pointer-events: none; }
+#vsl .barra i { display: block; height: 100%; background: #d42424; transform: scaleX(0); transform-origin: left center;
+  transition: transform .3s linear; }
+
 /* Contador de 10 min com o mesmo atraso do botão; começa quando aparece. */
 /* Timer = faixa vermelha com texto branco (não pode parecer botão). */
 .contador { margin: 22px -16px 0; padding: 10px 14px; background: #d42424; color: #fff; text-align: center;
