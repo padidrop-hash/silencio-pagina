@@ -98,7 +98,8 @@
     var u = new URL(botao.getAttribute("href") || CONFIG.checkout);
     var mudou = false;
     PERMITIDOS.forEach(function (k) { var v = q.get(k); if (v) { u.searchParams.set(k, v); mudou = true; } });
-    if (mudou) botao.href = u.toString();
+    /* Todos os botões de compra da página (o de cima e o de depois da pilha) levam os mesmos parâmetros. */
+    if (mudou) document.querySelectorAll(".botao-compra").forEach(function (b) { b.href = u.toString(); });
   } catch (e) {}
 
   /* --- Contador: começa quando a oferta é liberada; ao zerar, reinicia em 10:00 --- */
@@ -148,7 +149,7 @@
   var inicioPagina = Date.now();
   var marcarSalida = function () { try { sessionStorage.setItem(SALIDA, "1"); } catch (e) {} };
   var salidaUsada = function () { try { return !!sessionStorage.getItem(SALIDA); } catch (e) { return true; } };
-  try { if (botao) botao.addEventListener("click", marcarSalida); } catch (e) {}
+  try { document.querySelectorAll(".botao-compra").forEach(function (b) { b.addEventListener("click", marcarSalida); }); } catch (e) {}
 
   function armarSalida() {
     var dlg = document.getElementById("salida");

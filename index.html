@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,700;0,800;0,900;1,400;1,800&family=Inter:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=20261223b">
+<link rel="stylesheet" href="css/estilo.css?v=20261228a">
 </head>
 <body>
 
@@ -40,6 +40,44 @@
          El script de js/pagina.js añade los parámetros del anuncio (utm_*, fbclid, src, sck, xcod). -->
     <a class="botao-compra esconder" id="botao" href="https://pay.hotmart.com/K109090698H?off=pytevrid&amp;checkoutMode=10">¡Compra el Interruptor del Ronquido por solo US$ 9,90! <span class="seta">➜</span></a>
     <p class="aviso-moeda esconder">Valor convertido automáticamente a tu moneda local.</p>
+    <!-- Pilha da oferta (28/12/2026, pedido do dono): o que a pessoa leva + 2 regalos (vídeo "Hazlo conmigo",
+         producto/video-rutina; e a guia Duerme de Lado, Hotmart 9354668, que saiu do checkout em 23/12).
+         Aparece junto com o botão. Só o Duerme de Lado tem preço riscado: US$ 3,90 é o preço real dele na Hotmart;
+         os outros itens nunca foram vendidos à parte, então não levam "valor". "Incluido hoy", sem prazo inventado. -->
+    <div class="pila esconder">
+      <h2>Esto es todo lo que recibes hoy</h2>
+      <div class="pila-item">
+        <img src="img/capa-interruptor.jpg" width="84" height="84" alt="" loading="lazy">
+        <div>
+          <b>Interruptor del Ronquido</b>
+          <ul>
+            <li>Guía en PDF: los 7 pasos y el plan de 12 semanas</li>
+            <li>Audio «La rutina» · 7 min</li>
+            <li>Audio «Tu primera noche» · unos 11 min</li>
+            <li>3 bonos: Calendario de 12 semanas, Guía para tu pareja y Noches difíciles</li>
+          </ul>
+        </div>
+      </div>
+      <p class="pila-mas">+ 2 regalos incluidos hoy</p>
+      <div class="pila-item pila-regalo">
+        <img src="img/regalo-video.jpg" width="84" height="84" alt="" loading="lazy">
+        <div>
+          <b>Video «Hazlo conmigo»</b>
+          <p>La rutina de 7 minutos en pantalla: cada paso con su dibujo y el conteo. Le das play y la sigues.</p>
+          <span class="pila-tag">Regalo</span>
+        </div>
+      </div>
+      <div class="pila-item pila-regalo">
+        <img src="img/regalo-duerme.jpg" width="84" height="84" alt="" loading="lazy">
+        <div>
+          <b>Guía «Duerme de Lado»</b>
+          <p>Cómo acomodarte para no girar boca arriba en toda la noche. Para probar desde hoy.</p>
+          <span class="pila-tag">Regalo</span> <s>US$&nbsp;3,90</s>
+        </div>
+      </div>
+      <p class="pila-total">Todo por un pago único de <b>US$&nbsp;9,90</b></p>
+    </div>
+    <a class="botao-compra esconder" href="https://pay.hotmart.com/K109090698H?off=pytevrid&amp;checkoutMode=10">Quiero todo por US$ 9,90 <span class="seta">➜</span></a>
     <!-- Garantía (decisión del dono, 22/12/2026): la sección de la oferta estudiada tal cual.
          El sello es el archivo real de la oferta (_raio-x/.../selo-garantia-60.webp, 300x300): el
          SVG propio tenía los arcos mal renderizados (pedidos del dono: texto roto e íón mal hecho).
@@ -92,7 +130,7 @@
     <button class="salida-cerrar" id="salida-cerrar" type="button" aria-label="Cerrar">×</button>
     <h2 id="salida-titulo">¿Te vas? <span class="amarelo">Si US$&nbsp;9,90 no te cierra, puedes empezar solo con la rutina por US$&nbsp;5,90.</span></h2>
     <div class="salida-cuerpo">
-      <p class="salida-bajada" id="salida-bajada">Es la misma rutina guiada de 7 minutos, con la guía y los dos audios. Lo que queda afuera son los 3 bonos.</p>
+      <p class="salida-bajada" id="salida-bajada">Es la misma rutina guiada de 7 minutos, con la guía y los dos audios. Lo que queda afuera son los 3 bonos y los 2 regalos.</p>
       <ul class="salida-incluye">
         <li><b>Guía principal en PDF:</b> los 7 pasos y el plan de 12 semanas</li>
         <li><b>Audio «La rutina»</b> · 7 min</li>
@@ -103,6 +141,8 @@
         <li><s>Bono: Calendario de 12 semanas</s></li>
         <li><s>Bono: Guía para tu pareja</s></li>
         <li><s>Bono: Noches difíciles</s></li>
+        <li><s>Regalo: Video «Hazlo conmigo»</s></li>
+        <li><s>Regalo: Guía «Duerme de Lado»</s></li>
       </ul>
       <p class="salida-precio"><small>US$</small>5,90 <span>pago único</span></p>
       <a class="salida-boton" id="salida-botao" href="https://pay.hotmart.com/K109090698H?off=3bcjf1u0">Quiero solo la rutina por US$&nbsp;5,90</a>
@@ -113,6 +153,6 @@
   </div>
 </dialog>
 
-<script src="js/pagina.js?v=20261223b"></script>
+<script src="js/pagina.js?v=20261228a"></script>
 </body>
 </html>
