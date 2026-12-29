@@ -92,14 +92,14 @@
   try { if (/[?&]quiz=1\b/.test(location.search)) document.getElementById("de-quiz").hidden = false; } catch (e) {}
 
   /* --- Link do checkout: mantém os parâmetros da página (utm_*, fbclid, src, sck, xcod) --- */
-  var botao = document.getElementById("botao");
+  /* Cada botão de compra (Completo e Básico) guarda a sua oferta e ganha os parâmetros da página. */
   try {
     var q = new URLSearchParams(location.search);
-    var u = new URL(botao.getAttribute("href") || CONFIG.checkout);
-    var mudou = false;
-    PERMITIDOS.forEach(function (k) { var v = q.get(k); if (v) { u.searchParams.set(k, v); mudou = true; } });
-    /* Todos os botões de compra da página (o de cima e o de depois da pilha) levam os mesmos parâmetros. */
-    if (mudou) document.querySelectorAll(".botao-compra").forEach(function (b) { b.href = u.toString(); });
+    document.querySelectorAll(".botao-compra").forEach(function (b) {
+      var u = new URL(b.getAttribute("href") || CONFIG.checkout);
+      PERMITIDOS.forEach(function (k) { var v = q.get(k); if (v) u.searchParams.set(k, v); });
+      b.href = u.toString();
+    });
   } catch (e) {}
 
   /* --- Contador: começa quando a oferta é liberada; ao zerar, reinicia em 10:00 --- */
