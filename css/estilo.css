@@ -60,7 +60,7 @@ h1 em { font-style: italic; }
 .aviso-moeda { margin: 30px 0 0; text-align: center; color: #fff; font-family: 'Inter', Arial, sans-serif; font-weight: 700;
   font-size: clamp(17px, 4.8vw, 21px); line-height: 1.3; text-wrap: balance; }
 
-/* Oferta em 2 planos (28/12/2026): cartões do El Código Brasileño (curso-regates/pagina/css/estilo.css,
+/* Cartão da oferta (28/12/2026): cartão do El Código Brasileño (curso-regates/pagina/css/estilo.css,
    .plan-card e .checks) com as cores desta página: azul-noite no cartão, azul-claro no preço, botão amarelo. */
 @font-face { font-family: "Big Shoulders Display"; font-style: normal; font-weight: 700 900; font-display: swap;
   src: url("../fonts/big-shoulders-display-latin.woff2") format("woff2"); }
@@ -75,17 +75,11 @@ h1 em { font-style: italic; }
 .plan-ancora s { color: #cfe3f3; font-size: 24px; line-height: 1; opacity: .8; }
 .plan-precio { margin: 2px 0 4px; color: #9cd4ff; font: 900 clamp(60px, 17vw, 74px)/1 "Big Shoulders Display", "Arial Narrow", sans-serif;
   white-space: nowrap; }
-.plan-precio-sec { margin-top: 12px; color: #fff; font-size: clamp(48px, 13.5vw, 58px); }
 .plan-nota { margin: 0 0 18px; color: #cfe3f3; font-size: 14.5px; }
 .checks { list-style: none; margin: 0 0 24px; padding: 0; }
 .checks li { position: relative; padding: 7px 0 7px 30px; }
 .checks li::before { content: "✓"; position: absolute; left: 4px; top: 7px; color: #9cd4ff; font-weight: 700; }
-.checks li.falta { color: rgba(238,246,253,.72); }
-.checks li.falta del { text-decoration-color: rgba(238,246,253,.5); }
-.checks li.falta::before { content: "×"; color: rgba(238,246,253,.72); }
 .plan .botao-compra { margin: 0; border-radius: 999px; }
-.plan .botao-sec { background: none; color: #fff; border: 2px solid #fff; box-shadow: none; animation: none; }
-.plan .botao-sec:hover { background: rgba(255,255,255,.1); transform: none; }
 .pago { margin: 20px 0 0; text-align: center; color: #eef6fd; font-size: 15px; }
 
 /* Garantia (7 dias — a garantia real do produto, cadastro.md). */

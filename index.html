@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,700;0,800;0,900;1,400;1,800&family=Inter:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=20261228b">
+<link rel="stylesheet" href="css/estilo.css?v=20261229a">
 </head>
 <body>
 
@@ -36,12 +36,10 @@
          al liberar la oferta (clase vsl-cta en el body). El contador es la mecánica de la oferta
          estudiada (10:00, reinicia al cero); el dono puede cambearla cuando suba el vídeo. -->
     <p class="contador esconder">Cupo con precio especial por: <b id="reloj">10:00</b></p>
-    <!-- Oferta em 2 planos (28/12/2026, pedido do dono: igual à referência dele, os cartões Completo/Básico do
-         El Código Brasileño, curso-regates/pagina). Aparece no segundo do pitch (classe esconder).
-         Completo = Hotmart 9351306, oferta pytevrid (US$ 9,90). Básico = oferta 3bcjf1u0 "Solo la rutina" (US$ 5,90,
-         turma sem o módulo Bonos; hotmart/cadastro.md). js/pagina.js põe os parâmetros do anúncio nos 2 botões.
-         Preço riscado do Completo: US$ 13,80 = 9,90 + 3,90, o preço real do Duerme de Lado vendido à parte (9354668).
-         O Básico não leva preço riscado: nada nele se vende à parte. -->
+    <!-- Cartão da oferta (28/12/2026, pedido do dono: visual do cartão "Completo" do El Código Brasileño,
+         curso-regates/pagina). Aparece no segundo do pitch (classe esconder). Hotmart 9351306, oferta pytevrid (US$ 9,90).
+         29/12/2026 (dono): o cartão "Básico" (US$ 5,90, oferta 3bcjf1u0) saiu; essa oferta só aparece no pop-up de saída.
+         Preço riscado: US$ 13,80 = 9,90 + 3,90, o preço real do Duerme de Lado vendido à parte (9354668). -->
     <div class="planes esconder">
       <article class="plan plan-destacado">
         <p class="plan-sello">Recomendado</p>
@@ -61,23 +59,6 @@
           <li>Pago único, sin suscripción</li>
         </ul>
         <a class="botao-compra" id="botao" href="https://pay.hotmart.com/K109090698H?off=pytevrid&amp;checkoutMode=10">Quiero el completo</a>
-      </article>
-      <article class="plan">
-        <h2>Básico</h2>
-        <p class="plan-precio plan-precio-sec">US$&nbsp;5,90</p>
-        <p class="plan-nota">Pago único · Valor convertido a tu moneda local</p>
-        <ul class="checks">
-          <li>Guía en PDF: los 7 pasos y el plan de 12 semanas</li>
-          <li>Audio «La rutina» · 7 min</li>
-          <li>Audio «Tu primera noche» · unos 11 min</li>
-          <li>Pago único, sin suscripción</li>
-          <li class="falta"><del>Bono: Calendario de 12 semanas</del></li>
-          <li class="falta"><del>Bono: Guía para tu pareja</del></li>
-          <li class="falta"><del>Bono: Noches difíciles</del></li>
-          <li class="falta"><del>Regalo: Video «Hazlo conmigo»</del></li>
-          <li class="falta"><del>Regalo: Guía «Duerme de Lado»</del></li>
-        </ul>
-        <a class="botao-compra botao-sec" href="https://pay.hotmart.com/K109090698H?off=3bcjf1u0">Quiero el básico</a>
       </article>
     </div>
     <p class="pago esconder">Pago seguro con Hotmart · Acceso inmediato por correo</p>
@@ -156,6 +137,6 @@
   </div>
 </dialog>
 
-<script src="js/pagina.js?v=20261228b"></script>
+<script src="js/pagina.js?v=20261229a"></script>
 </body>
 </html>
